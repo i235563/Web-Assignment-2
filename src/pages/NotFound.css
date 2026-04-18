@@ -1,0 +1,12 @@
+.notfound-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.notfound-content { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-md); }
+.notfound-code {
+  font-family: var(--font-display);
+  font-size: 110px; font-weight: 800; line-height: 1;
+  color: var(--red);
+  letter-spacing: -0.05em;
+  opacity: 0.15;
+}
+.notfound-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--text-primary); }
+.notfound-desc { font-size: 15px; color: var(--text-muted); max-width: 340px; line-height: 1.6; }
+.notfound-actions { display: flex; gap: var(--space-md); margin-top: var(--space-md); }

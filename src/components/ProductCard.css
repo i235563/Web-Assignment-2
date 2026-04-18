@@ -1,0 +1,179 @@
+.product-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  animation: fadeIn 0.35s ease both;
+}
+
+.product-card:hover {
+  border-color: var(--navy);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Image */
+.product-card-image {
+  position: relative;
+  height: 160px;
+  background: var(--light-grey);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card-image img {
+  width: 80px; height: 80px;
+  object-fit: contain;
+  transition: transform var(--transition-slow);
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.12));
+}
+
+.product-card:hover .product-card-image img { transform: scale(1.08); }
+
+.product-card-category {
+  position: absolute;
+  top: 10px; left: 10px;
+}
+
+/* Hover overlay */
+.details-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 58, 95, 0.92);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.product-card:hover .details-overlay { opacity: 1; }
+
+.overlay-stats { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+.overlay-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.overlay-stat:last-child { border-bottom: none; }
+
+.overlay-label { font-size: 10px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.05em; }
+.overlay-value { font-size: 13px; color: white; font-weight: 500; }
+
+/* Card Body */
+.product-card-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.product-card-top { display: flex; align-items: center; justify-content: space-between; }
+
+.product-card-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card-return {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.return-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Actions row */
+.product-card-actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* View Details Button */
+.view-details-btn {
+  flex: 1;
+  padding: 9px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--navy);
+  background: var(--navy);
+  color: white;
+  transition: all var(--transition-base);
+  font-family: var(--font-body);
+}
+
+.view-details-btn:hover {
+  background: var(--navy-dark);
+  border-color: var(--navy-dark);
+}
+
+/* Add to Portfolio Button */
+.add-portfolio-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.add-portfolio-btn:hover:not(:disabled) {
+  background: var(--red-dim);
+  color: var(--red);
+  border-color: var(--risk-high-border);
+}
+
+.add-portfolio-btn.added,
+.add-portfolio-btn:disabled {
+  background: var(--risk-low-dim);
+  color: var(--risk-low);
+  border-color: var(--risk-low-border);
+  cursor: default;
+  font-size: 13px;
+}
+
+.add-portfolio-btn.just-added {
+  background: var(--risk-low);
+  color: white;
+  border-color: var(--risk-low);
+  animation: pulse-add 0.35s ease;
+}
+
+@keyframes pulse-add {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
